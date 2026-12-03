@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LazyX (lazyx.ai) · WorkBuddy 知识视频与交互文档工具矩阵</title>
+  <meta name="description" content="专注 AI 知识视频工程化与确定性离线交互创作工具：LazyX 映码工坊专家团、lazyx-video 伴生渲染引擎与 3 款免费 WorkBuddy 技能矩阵。" />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <style>
+    :root {
+      --bg: #0f131a;
+      --surface: #171d27;
+      --surface-2: #1f2735;
+      --border: #2a3446;
+      --text: #f3f6fb;
+      --muted: #a6b2c6;
+      --accent: #e86a42;
+      --accent-soft: rgba(232, 106, 66, 0.14);
+      --teal: #14b8a6;
+      --gold: #f2c57c;
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: radial-gradient(900px 520px at 85% -10%, rgba(232, 106, 66, 0.14), transparent 60%),
+                  radial-gradient(760px 480px at 10% 0%, rgba(20, 184, 166, 0.12), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(15, 19, 26, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 17px; color: var(--text); }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding: 72px 0 48px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--gold);
+      border: 1px solid rgba(242, 197, 124, 0.25);
+      font-size: 13px; font-weight: 600;
+    }
+    h1 {
+      margin: 18px 0 14px; font-size: clamp(30px, 4.5vw, 46px);
+      line-height: 1.18; letter-spacing: -0.02em;
+    }
+    .lead { max-width: 720px; color: var(--muted); font-size: 17px; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); text-decoration: none; }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--gold); text-decoration: none; }
+
+    section { padding: 40px 0; }
+    h2 { font-size: 24px; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-featured { border-color: rgba(232, 106, 66, 0.55); background: linear-gradient(180deg, #1b212d 0%, var(--surface) 100%); }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+    }
+    .badge-free { color: #5eead4; border-color: rgba(20, 184, 166, 0.4); background: rgba(20, 184, 166, 0.12); }
+    .badge-pro { color: #ffd7a3; border-color: rgba(232, 106, 66, 0.45); background: var(--accent-soft); }
+    .card h3 { margin: 4px 0 0; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .install-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 18px;
+    }
+    .tab-row { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .tab.active { background: var(--accent-soft); color: var(--gold); border-color: rgba(242, 197, 124, 0.45); }
+    pre {
+      margin: 0; padding: 16px; border-radius: 10px;
+      background: #0a0d12; border: 1px solid var(--border);
+      overflow-x: auto; font-family: var(--font-mono); font-size: 13px; color: #e2ecf8;
+    }
+    .code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
+    .copy-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 7px; font-size: 12px; cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--teal); }
+
+    .note {
+      background: rgba(20, 184, 166, 0.08); border: 1px solid rgba(20, 184, 166, 0.3);
+      border-radius: 10px; padding: 14px 16px; font-size: 13.5px; color: #c7ece7; margin-top: 16px;
+    }
+    footer {
+      margin-top: 48px; padding: 28px 0 44px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 13px;
+    }
+    .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <img src="./assets/logo.png" alt="lazyx.ai" />
+        <span>lazyx.ai · WorkBuddy 创作工具矩阵</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#matrix">资产矩阵</a>
+        <a href="#install">引擎安装</a>
+        <a href="#mcp">MCP 接入</a>
+        <a href="#compliance">隐私与合规</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill">WorkBuddy 官方生态开发者 · 100% 纯 OSI 技术栈构建</span>
+      <h1>高确定性知识讲解视频与离线交互文档工具链</h1>
+      <p class="lead">
+        面向知识博主、一人公司（OPC）与技术团队，打造从灵感分镜、品牌视觉基因、口播精剪到
+        <strong>MP4 成片 + 零 CORS 离线交互网页 + Mac/Windows 剪映草稿</strong> 的端到端本地工程化交付体验。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#install">安装 lazyx-video 伴生引擎</a>
+        <a class="btn btn-ghost" href="https://github.com/lazyaix/lazyx-video-workbuddy/releases" target="_blank" rel="noopener">查看 Release 与 SHA-256 校验</a>
+      </div>
+    </section>
+
+    <section id="matrix">
+      <h2>WorkBuddy「3+1+1」官方生态矩阵</h2>
+      <p class="sub">先免费体验零依赖破冰技能，再一键启用免费伴生引擎连接器，解锁旗舰 6 人审做分离专家团。</p>
+      <div class="grid">
+        <article class="card card-featured">
+          <div class="badge-row">
+            <span class="badge badge-pro">旗舰专家团 · 按月订阅</span>
+            <span class="badge">06-ContentCreative</span>
+          </div>
+          <h3>LazyX 映码工坊（6 人审做分离团队）</h3>
+          <p>覆盖灵感共创、原文锁稿、口播精剪、散乱资料溯源、多集系列专栏与参考风格基因 6 大入口。搭配免费本地伴生引擎 <code>lazyx-video</code> 解锁 Studio v2 可视化工作台、4K/720p 渲染与剪映四轨草稿。</p>
+        </article>
+
+        <article class="card">
+          <div class="badge-row">
+            <span class="badge badge-free">官方连接器 · 永久免费</span>
+            <span class="badge">CLI + 31 工具 MCP</span>
+          </div>
+          <h3>LazyX Video 渲染引擎（<code>lazyx-video</code>）</h3>
+          <p>零 Node.js 单二进制本地伴生引擎：内置 React 19 Studio v2 工作台、原生 Chrome CDP 渲染、L1.5 防叠字审计、5 平台封面与软字幕导出、Mac/Win 零重叠剪映草稿。</p>
+        </article>
+
+        <article class="card">
+          <div class="badge-row">
+            <span class="badge badge-free">免费技能 · 零依赖</span>
+            <span class="badge">Python 标准库</span>
+          </div>
+          <h3>一页看懂：离线交互图解卡</h3>
+          <p>将文章、研报、代码仓或数据表一键编译为高审美、WCAG AA 自动校色、100% 离线 <code>file://</code> 双击即玩的单文件 HTML 知识图解网页。</p>
+        </article>
+
+        <article class="card">
+          <div class="badge-row">
+            <span class="badge badge-free">免费技能 · 零依赖</span>
+            <span class="badge">Canonical IR 同源</span>
+          </div>
+          <h3>视觉风格基因 X 光拆解器</h3>
+          <p>对参考图或关键帧执行真实像素聚类与亮度量化，自动洗除原品牌色、通过 WCAG AA 校准与 4/6 原创差异核验，输出离线色卡页与标准 <code>style_dna.json</code>。</p>
+        </article>
+
+        <article class="card">
+          <div class="badge-row">
+            <span class="badge badge-free">免费技能 · 零依赖</span>
+            <span class="badge">Mac / Win 剪映</span>
+          </div>
+          <h3>字幕与口播转剪映无损草稿</h3>
+          <p>解析 SRT/VTT 字幕，按节奏体检停顿与孤立口癖并产出中文删除线审阅单，导出数学零 <code>1µs</code> 重叠、零硬件指纹的剪映原生双语字幕草稿与 <code>.otio</code>。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>安装免费伴生引擎 <code>lazyx-video</code></h2>
+      <p class="sub">推荐在 WorkBuddy 客户端直接启用官方免费连接器「LazyX Video 渲染引擎」，也可通过下方附带 SHA-256 校验的一键脚本安装。</p>
+
+      <div class="install-box">
+        <div class="tab-row">
+          <button class="tab active" data-tab="mac">macOS（Apple 官方公证 · 正式版）</button>
+          <button class="tab" data-tab="win">Windows x64（公测支持）</button>
+          <button class="tab" data-tab="linux">Linux x64</button>
+        </div>
+
+        <div class="code-head">
+          <span id="install-desc" style="font-size:13px;color:var(--muted);">自动校验 SHA-256 并写入 ~/.workbuddy/mcp.json（需本机具备 Chrome/Edge 与 FFmpeg）</span>
+          <button class="copy-btn" id="copy-install">复制命令</button>
+        </div>
+        <pre id="install-code">curl -fsSL https://github.com/lazyaix/lazyx-video-workbuddy/releases/latest/download/install.sh | bash -s -- --register-workbuddy --print-mcp</pre>
+
+        <div class="note">
+          <strong>平台签名与校验说明：</strong>
+          macOS（Apple Silicon / Intel）二进制包均通过 Apple Developer ID 正式签名与公证（<code>codesign + notarytool</code>）；
+          Windows x64 当前为<strong>公测支持</strong>（经 Windows CI 自动化 E2E 验真），若首次运行遇到 SmartScreen 提示，请核对 Release 中的 <code>SHA256SUMS.txt</code> 后选择放行。
+          如需自定义国内镜像，设置环境变量 <code>LAZYX_RELEASE_BASE_URL</code> 即可。
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp">
+      <h2>WorkBuddy MCP 配置文件参考（31 工具 1:1 对齐）</h2>
+      <p class="sub">安装脚本加上 <code>--register-workbuddy</code> 会自动写入用户全局 <code>~/.workbuddy/mcp.json</code>（Windows 为 <code>%USERPROFILE%\.workbuddy\mcp.json</code>）；重启 WorkBuddy 即可生效。</p>
+      <div class="install-box">
+        <div class="code-head">
+          <span style="font-size:13px;color:var(--muted);">~/.workbuddy/mcp.json 或工作区 .mcp.json</span>
+          <button class="copy-btn" id="copy-mcp">复制 JSON</button>
+        </div>
+        <pre id="mcp-code">{
+  "mcpServers": {
+    "lazyx-video": {
+      "command": "lazyx-video",
+      "args": ["mcp"]
+    }
+  }
+}</pre>
+      </div>
+    </section>
+
+    <section id="compliance">
+      <h2>隐私、本地离线与合规声明</h2>
+      <div class="card">
+        <p><strong>1. 100% 本地离线运算，零用户素材上传：</strong>所有免费技能脚本与 <code>lazyx-video</code> 伴生引擎均在您的本机运行，不收集、不上传您的文案、代码仓、视频原片、参考音频或个人品牌包资产。</p>
+        <p><strong>2. 工具属性与知识产权边界：</strong>LazyX 全系列 WorkBuddy 资产严格定位为视频与离线交互文档制作效率工具，聚焦纯代码信息图与动效制作；参考风格拆解强制原品牌洗色与 4/6 原创重构；个人参考声线仅支持本人录制或已获明确书面授权的音频素材。</p>
+        <p><strong>3. 剪映草稿单向移交提醒：</strong>导出的剪映明文草稿零硬件指纹；剪映专业版打开保存后会实施单向加密并写入本机设备头，请保留原始字幕与开放标准 <code>.otio</code> / <code>.fcpxml</code> 备份。</p>
+        <p><strong>4. 客观信息参考提示：</strong>涉及财经、法律、医疗健康等领域的资料可视化整理仅作用户自有资料与公开信息的客观呈现辅助，不构成任何投资建议、法律意见或诊疗方案。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div>© 2026 lazyx.ai · WorkBuddy 开放平台生态开发者</div>
+      <div>
+        联系与反馈：<a href="mailto:chaojun.xiao@lazyaix.com">chaojun.xiao@lazyaix.com</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/lazyaix/lazyx-video-workbuddy/releases" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var cmds = {
+        mac: {
+          desc: "macOS Apple 官方公证正式版：自动校验 SHA-256 并注册至 ~/.workbuddy/mcp.json",
+          cmd: "curl -fsSL https://github.com/lazyaix/lazyx-video-workbuddy/releases/latest/download/install.sh | bash -s -- --register-workbuddy --print-mcp"
+        },
+        win: {
+          desc: "Windows x64 公测支持（PowerShell）：自动校验 SHA-256 并注册至 %USERPROFILE%\\.workbuddy\\mcp.json",
+          cmd: "iwr https://github.com/lazyaix/lazyx-video-workbuddy/releases/latest/download/install.ps1 -OutFile $env:TEMP\\lazyx-install.ps1; & $env:TEMP\\lazyx-install.ps1 -Version 0.0.1 -RegisterWorkBuddy -PrintMcp"
+        },
+        linux: {
+          desc: "Linux x64：自动校验 SHA-256 并注册至 ~/.workbuddy/mcp.json",
+          cmd: "curl -fsSL https://github.com/lazyaix/lazyx-video-workbuddy/releases/latest/download/install.sh | bash -s -- --register-workbuddy --print-mcp"
+        }
+      };
+      var codeEl = document.getElementById("install-code");
+      var descEl = document.getElementById("install-desc");
+      var tabs = document.querySelectorAll(".tab");
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener("click", function () {
+          for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove("active");
+          this.classList.add("active");
+          var item = cmds[this.getAttribute("data-tab")];
+          descEl.textContent = item.desc;
+          codeEl.textContent = item.cmd;
+        });
+      }
+      function bindCopy(btnId, srcId) {
+        var btn = document.getElementById(btnId);
+        btn.addEventListener("click", function () {
+          var txt = document.getElementById(srcId).textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              btn.textContent = "已复制";
+              setTimeout(function () { btn.textContent = btnId === "copy-mcp" ? "复制 JSON" : "复制命令"; }, 1800);
+            });
+          }
+        });
+      }
+      bindCopy("copy-install", "install-code");
+      bindCopy("copy-mcp", "mcp-code");
+    })();
+  </script>
+</body>
+</html>
